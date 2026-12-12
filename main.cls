@@ -1,6 +1,10 @@
 % Intro Options
 \ProvidesClass{main}[2024/10/31 CV LTJ class]
 \NeedsTeXFormat{LaTeX2e}
+\newif\ifshowphoto
+\showphototrue
+\DeclareOption{photo}{\showphototrue}
+\DeclareOption{nophoto}{\showphotofalse}
 \DeclareOption{print}{\def\@cv@print{}}
 \DeclareOption*{%
   \PassOptionsToClass{\CurrentOption}{article}
@@ -8,8 +12,12 @@
 \ProcessOptions\relax
 \LoadClass{article}
 
+% ATS-friendly: avoid hyphenated word splits in extracted PDF text
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
 % Package Imports
-\usepackage[lmargin=0.9cm, vmargin=0.85cm, rmargin=0.9cm]{geometry}
+\usepackage[lmargin=0.9cm, vmargin=0.75cm, rmargin=0.9cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -31,12 +39,12 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %Main Title Font Definitions
-%Used for Name  and Section Headings
+%Used for Name and Section Headings
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\def \pathtitlefont {fonts/sourcesanspro/} 
-\def \firstnamefont {sourcesanspro-light}
-\def \secondnamefont {sourcesanspro-light}
-\def \titlefont {sourcesanspro-SemiBold}
+\def \pathtitlefont {fonts/inter/}
+\def \firstnamefont {Inter-Light}
+\def \secondnamefont {Inter-Light}
+\def \titlefont {Inter-SemiBold}
 \def \namefontsize {10}
 
 %% Office Code Pro D Title:
@@ -114,12 +122,12 @@
 
 %Main Font Definitions
 \def \pathmainfont {fonts/inter/}
-\def \mainfont {inter-light}
-\def \mainfontbold {inter-semibold}
+\def \mainfont {Inter-Light}
+\def \mainfontbold {Inter-SemiBold}
 % \def \mainbolditalicfont {}
 % \def \mainitalicfont {}
 \def \mainfontsize {10}
-\def \mainsansfont {inter-light}
+\def \mainsansfont {Inter-Light}
 
 %Main Subheading Font Definitions
 %Used for company name and sub-skills
@@ -192,38 +200,37 @@ Updated: \today
 
 %Contact Line
 \newcommand{\contactline}[4]{\begingroup
-\setbox0=\hbox{
-\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/phone.png} {#1}
-\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/mail.png} {#2}
-\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/github.png} {#3}
-\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/linkedin.png} {#4}
-}\parbox{\wd0}{\box0}\endgroup}
+\mbox{\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/phone.png}\,{#1}}\hspace{8pt}%
+\mbox{\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/mail.png}\,{#2}}\hspace{8pt}%
+\mbox{\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/github.png}\,{#3}}\hspace{8pt}%
+\mbox{\includegraphics[scale=0.25,trim={0cm 1.25cm 1.25cm 0cm}]{images/icons/linkedin.png}\,{#4}}%
+\endgroup}
 
 % Section separators
 \usepackage{titlesec}
-\titlespacing{\section}{0pt}{5pt}{5pt}
+\titlespacing{\section}{0pt}{3pt}{3pt}
 \titlespacing{\subsection}{0pt}{0pt}{0pt}
-\newcommand{\sectionsep}{\vspace{5pt}}
+\newcommand{\sectionsep}{\vspace{3.5pt}}
 
 % Headings command
 \titleformat{\section}{\color{title}
-\scshape\fontspec[Path = \pathtitlefont]{\titlefont}\fontsize{16pt}{24pt}\selectfont \raggedright}{}{0em}{}
+\fontspec[Path = \pathtitlefont, WordSpace=1.25]{\titlefont}\fontsize{15pt}{18pt}\selectfont\MakeUppercase \raggedright}{}{0em}{}
 
 % Subheadings command
 \titleformat{\subsection}{
-\color{subheadings}\fontspec[Path = \pathsubheadingfont ]{\subheadingfont}\fontsize{\subheadingsize}{14pt}\selectfont\bfseries\uppercase}{}{0em}{}
+\color{subheadings}\fontspec[Path = \pathsubheadingfont, WordSpace=1.2]{\subheadingfont}\fontsize{\subheadingsize}{14pt}\selectfont\bfseries\MakeUppercase}{}{0em}{}
 
 %Subheadings on the right
 \newcommand{\runsubsection}[1]{
-\color{subheadings}\fontspec[Path = \pathsubheadingfont ]{\subheadingfont}\fontsize{\subheadingsize}{14pt}\selectfont\bfseries\uppercase {#1} \normalfont}
+\color{subheadings}\fontspec[Path = \pathsubheadingfont, WordSpace=1.2]{\subheadingfont}\fontsize{\subheadingsize}{14pt}\selectfont\bfseries\MakeUppercase{#1} \normalfont}
 
 % Descriptors command
 \newcommand{\descript}[1]{
-\color{subheadings}\raggedright\scshape\fontspec[Path = \pathdescriptorfont]{\descriptorfont}\fontsize{\descriptorsize}{13pt}\selectfont {#1 \\} \normalfont}
+\color{subheadings}\raggedright\fontspec[Path = \pathdescriptorfont, WordSpace=1.2]{\descriptorfont}\fontsize{\descriptorsize}{13pt}\selectfont {#1 \\} \normalfont}
 
 % Location command
 \newcommand{\location}[1]{
-\color{headings}\raggedright\fontspec[Path = \pathlocationfont]{\locationfont}\fontsize{\locationsize}{12pt}\selectfont {#1\\} \normalfont}
+\color{headings}\raggedright\fontspec[Path = \pathlocationfont, WordSpace=1.25]{\locationfont}\fontsize{\locationsize}{12pt}\selectfont {#1\\} \normalfont}
 
 %Inline Centered Logo
 \newcommand{\vcenteredinclude}[2]{\begingroup

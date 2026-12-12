@@ -1,4 +1,6 @@
 \documentclass[]{main}
+% Profile photo is enabled by default. Uncomment the next line (or use \documentclass[nophoto]{main}) for the no-photo version.
+% \showphotofalse
 \usepackage{paracol}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
@@ -9,7 +11,8 @@
 %     TITLE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\namesection{Luis}{Toubes}{Lead Frontend Engineer}{
+\namesection{Luis}{Toubes}{Senior Frontend Engineer}{
+    Barcelona, Spain \textbullet{} Remote EU \textbullet{} \href{https://toub.es}{toub.es}\\[3pt]
     \contactline{
         \href{tel:+34618605173}{+34 618 605 173}
     }{
@@ -21,10 +24,14 @@
     }
 }
 
-% Profile Picture
+% Profile Picture (controlled by \showphototrue / \showphotofalse or [nophoto])
+\ifshowphoto
 \begin{textblock}{30}(160, 5) % Adjust (x, y) as needed
     \includegraphics[width=3.5cm, height=3.5cm]{images/profile.jpg}
 \end{textblock}
+\fi
+
+\lastupdated
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -43,13 +50,7 @@
 
 \section{Professional Summary}
 \begin{minipage}{\linewidth}
-   \textbf{Frontend-focused Lead Software Engineer} with 20+ years of experience, including 6+ years building
-   \textbf{React}, \textbf{Next.js} and \textbf{TypeScript} applications in a large, shared codebase used across multiple projects.
-   Focused on reusable component libraries (\textbf{Storybook}), web performance (\textbf{Core Web Vitals}),
-   automated testing (\textbf{Cypress}, \textbf{Playwright}, \textbf{Percy}) and
-   \textbf{CI/CD}. Experienced in leading frontend teams, running code reviews and mentoring engineers, and in
-   shipping safely through feature flags and A/B testing (\textbf{LaunchDarkly}), backed by real-user
-   analytics (\textbf{FullStory}, \textbf{GA4}).
+   Product-minded Senior Frontend Engineer with 20+ years modernising React, Next.js, and TypeScript apps without starting from scratch. Pragmatic architecture, automated testing, and CI/CD release gates for predictable, low-risk deployments. Hands-on lead experience in Munich and Barcelona, focused on delivery over management.
 \end{minipage}
 \sectionsep
 
@@ -58,14 +59,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Experience}
+
+\runsubsection{Independent Platform \& AI Tooling}
+\descript{| Career break}
+\location{January 2026 – Present | Barcelona, Spain}
+\begin{tightemize}
+    \item Building AI-assisted developer workflows, automation pipelines and containerised self-hosted services.
+\end{tightemize}
+\sectionsep
+
 \runsubsection{Lead Software Engineer}
 \descript{| Gartner}
 \location{April 2024 – December 2025 | Barcelona, Spain}
 \begin{tightemize}
-    \item Led the frontend team's growth through code reviews and engineering practices, raising code quality and consistency.
-    \item Shipped features safely with Product Owners and designers using \textbf{feature flags} and A/B tests (\textbf{LaunchDarkly}).
-    \item Built real-user analytics dashboards with \textbf{FullStory} and \textbf{GA4} to drive data-informed decisions.
-    \item Maintained end-to-end and visual regression test suites with \textbf{Cypress}, \textbf{Playwright} and \textbf{Percy}.
+    \item Technical owner of the Central Review Form, Gartner's core B2B review submission flow.
+    \item Guided frontend standards, code reviews, and direct mentoring across the Barcelona Reviews team.
+    \item Shipped safely with Product and Design via LaunchDarkly feature flags/A/B tests and FullStory/GA4 analytics.
 \end{tightemize}
 \sectionsep
 
@@ -73,10 +82,9 @@
 \descript{| Gartner}
 \location{September 2019 – March 2024 | Barcelona, Spain}
 \begin{tightemize}
-    \item Built full-stack features with \textbf{React}, \textbf{Next.js}, \textbf{TypeScript}, \textbf{Node.js} and \textbf{Elasticsearch}.
-    \item Improved web performance by integrating \textbf{Google Web Vitals} monitoring and optimizing application load times.
-    \item Built and maintained a shared component library in \textbf{Storybook}, used across multiple projects.
-    \item Implemented \textbf{CI/CD} and comprehensive automated test coverage with \textbf{Cypress}, \textbf{Playwright} and \textbf{Percy}, reducing development cycles.
+    \item Early engineer on the Barcelona Reviews team; drove Reviews 2.0 modernisation from AWS Lambda/DynamoDB to React, Next.js, TypeScript, Node.js, and MongoDB.
+    \item Built and maintained a shared Storybook component library used by 50+ developers, plus Core Web Vitals load-time optimisation.
+    \item Implemented CI/CD release gates and automated testing with Cypress, Playwright, and Percy.
 \end{tightemize}
 \sectionsep
 
@@ -84,7 +92,7 @@
 \descript{| InnoIT Consulting}
 \location{January 2019 – August 2019 | Barcelona, Spain}
 \begin{tightemize}
-    \item Built an isomorphic marketplace application for the new residential construction sector with \textbf{React}, \textbf{Node.js}, \textbf{Docker} and \textbf{ElasticSearch}, taking a frontend-first approach.
+    \item Built an isomorphic marketplace application for the new residential construction sector with React, Node.js, Docker, and Elasticsearch, taking a frontend-first approach.
 \end{tightemize}
 \sectionsep
 
@@ -92,20 +100,24 @@
 \descript{| Traffic Network Solutions}
 \location{January 2018 – December 2018 | Barcelona, Spain}
 \begin{tightemize}
-    \item Containerized a monolithic web system with \textbf{Docker}, built a \textbf{Node.js} / \textbf{MQTT} backend platform and introduced a \textbf{CI/CD} workflow with Gitlab.
+    \item Containerised a monolithic web system with Docker, built a Node.js / MQTT backend platform, and introduced a CI/CD workflow with GitLab.
+\end{tightemize}
+\sectionsep
+
+\runsubsection{Lead Software Engineer}
+\descript{| Inopus GmbH}
+\location{2014 – 2017 | Munich, Germany}
+\begin{tightemize}
+    \item Led an agile team of 5 developers, coaching and mentoring the team and setting internal engineering standards.
 \end{tightemize}
 \sectionsep
 
 \runsubsection{Earlier Experience}
-\descript{| 2002 – 2017}
+\descript{| Sun Microsystems and atSistemas}
+\location{2002 – 2013 | Venezuela, Spain, Germany}
 \begin{tightemize}
-    \item \textbf{Lead Software Engineer, Inopus GmbH} (Munich, 2014 – 2017): led an agile team of 5 developers, coaching and mentoring the team and setting internal engineering standards.
-    \item Frontend, Java and Drupal engineering roles, including atSistemas and Sun Microsystems.
+    \item Frontend, Java and Drupal engineering roles.
 \end{tightemize}
-\sectionsep
-
-\additionalinfo
-\lastupdated
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -140,7 +152,7 @@ Cypress \textbullet{} Playwright \textbullet{} Percy
 \sectionsep
 \subsection{Backend/Tools}
 \sectionsep
-Node.js \textbullet{} GitHub Actions \textbullet{} Docker \textbullet{} AWS \textbullet{} Kubernetes \textbullet{} LaunchDarkly
+Node.js \textbullet{} GitHub Actions \textbullet{} Docker \textbullet{} AWS \textbullet{} LaunchDarkly
 \sectionsep
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -165,15 +177,8 @@ Spanish (native) \textbullet{} English (full professional) \textbullet{} German 
 %     REFERENCES
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{References} 
-\href{https://www.linkedin.com/in/paul-griffiths-bcn/}{\textbf{Paul Griffiths} \\ CTO, CATEGORIK}
-\\
-\begingroup
-\setbox0=\hbox{
-\includegraphics[scale=0.2,trim={1cm 1.2cm 1.2cm 0cm}]{images/icons/mail.png}\hspace{0.3cm} plush.graffiti@gmail.com
-}
-\parbox{\wd0}{\box0}
-\endgroup
+\section{References}
+References available upon request.
 
 \end{paracol}
 \end{document}
